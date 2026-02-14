@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For Inaya 💗</title>
+
+<style>
+body{
+margin:0;
+font-family:cursive;
+text-align:center;
+overflow:hidden;
+}
+
+.page{
+display:none;
+height:100vh;
+width:100%;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+padding:30px;
+box-sizing:border-box;
+}
+
+button{
+padding:15px 40px;
+font-size:18px;
+border:none;
+border-radius:30px;
+background:#ff69b4;
+color:white;
+cursor:pointer;
+margin-top:20px;
+box-shadow:0 0 15px pink;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+/* backgrounds */
+#page1{background:#ffd6e7;display:flex;}
+#page2{background:#ffe4f2;}
+#page3{
+background-image:url("https://pngimg.com/uploads/peony/peony_PNG32.png");
+background-repeat:repeat;
+background-size:200px;
+}
+#page4{
+background-image:url("https://pngimg.com/uploads/hello_kitty/hello_kitty_PNG36.png");
+background-repeat:repeat;
+background-size:150px;
+}
+#page5{background:#ffd6e7;}
+#page6{background:#fff0f5;}
+#page7{
+background:linear-gradient(#ffd6e7,#fff0f5);
+position:relative;
+}
+
+/* floating hearts */
+.heart{
+position:absolute;
+font-size:30px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);opacity:1;}
+100%{transform:translateY(-10vh);opacity:0;}
+}
+
+/* glitter */
+.glitter{
+position:absolute;
+width:5px;
+height:5px;
+background:white;
+border-radius:50%;
+box-shadow:0 0 10px white,0 0 20px pink;
+animation:sparkle 3s infinite;
+}
+
+@keyframes sparkle{
+0%,100%{opacity:0;}
+50%{opacity:1;}
+}
+
+img{
+width:250px;
+margin:20px;
+}
+
+.text-box{
+max-width:650px;
+font-size:20px;
+line-height:1.7;
+}
+</style>
+</head>
+
+<body>
+
+<!-- background music -->
+<audio id="bgmusic" loop>
+<source src="https://cdn.pixabay.com/audio/2022/03/15/audio_115b9b1c59.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page">
+<h1 id="typing"></h1>
+<img src="https://pngimg.com/uploads/hello_kitty/hello_kitty_PNG37.png">
+<button onclick="nextPage(2)">Click Me 🎀</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+<h2>How much I value your friendship 💕</h2>
+<div class="text-box">
+Inaya, I just want you to know how incredibly special your friendship is to me.  
+From the moment you became part of my life, everything started feeling brighter, warmer, and happier.  
+You bring a kind of comfort that no one else can give.  
+
+You make ordinary moments feel beautiful, you listen, understand, and care in a way that feels rare and genuine.  
+Your presence makes my bad days better and my good days even more special.  
+
+I truly appreciate every laugh we share, every conversation, every little moment.  
+Your friendship is not just important to me — it is something I deeply cherish and never take for granted.  
+I am genuinely grateful to have you in my life, and I always will be. 💕
+</div>
+<button onclick="nextPage(3)">Click Me</button>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="page">
+<h2>Click Me 🌸</h2>
+<div class="text-box">
+Just like these flowers, your presence makes everything around you more beautiful. 🌸
+</div>
+<button onclick="nextPage(4)">Click Me</button>
+</div>
+
+<!-- PAGE 4 -->
+<div id="page4" class="page">
+<h2>I want you in my life 💗</h2>
+<div class="text-box">
+I honestly want you to always be part of my life.  
+You bring so much happiness, peace, and meaning into my world that imagining life without you feels incomplete.  
+
+You make me smile without trying, understand me without explanation, and support me in ways I never expected.  
+Having you in my life feels like a blessing I never want to lose.  
+
+I want to share more memories with you, more laughter, more moments, more happiness.  
+Life simply feels better, softer, and more beautiful with you in it. 💗
+</div>
+<button onclick="nextPage(5)">Click Me</button>
+</div>
+
+<!-- PAGE 5 -->
+<div id="page5" class="page">
+<h2>Just one more thing 🎀</h2>
+<button onclick="nextPage(6)">Click Me</button>
+</div>
+
+<!-- PAGE 6 -->
+<div id="page6" class="page">
+<h2>You matter a lot to me 💞</h2>
+<div class="text-box">
+You are not just someone in my life — you are someone who truly matters to me deeply.  
+Your presence, your kindness, your smile, and your existence make a difference in my life every single day.  
+
+You bring warmth into my heart and peace into my mind.  
+I hope you always know how valued and appreciated you are. 💞
+</div>
+<button onclick="nextPage(7)">Final Page 💗</button>
+</div>
+
+<!-- PAGE 7 -->
+<div id="page7" class="page">
+<h1>💗 I'm afraid of losing you 💗</h1>
+<div class="text-box">
+I never want to lose you.  
+The thought of you not being in my life genuinely scares me.  
+
+You mean so much to me, more than words can fully express.  
+I want you in my life forever, staying beside me through everything, creating memories, sharing happiness, and growing together.  
+
+You are truly special to me and always will be.  
+🎀💕💞💗
+</div>
+</div>
+
+<script>
+// typing effect
+const text="For Inaya 💗";
+let i=0;
+function type(){
+if(i<text.length){
+document.getElementById("typing").innerHTML+=text.charAt(i);
+i++;
+setTimeout(type,100);
+}
+}
+type();
+
+// next page function
+function nextPage(num){
+document.querySelectorAll(".page").forEach(p=>p.style.display="none");
+document.getElementById("page"+num).style.display="flex";
+
+// start music on first click
+document.getElementById("bgmusic").play().catch(()=>{});
+
+// hearts + glitter on final page
+if(num===7){
+for(let i=0;i<120;i++){
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="💗";
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(Math.random()*3+3)+"s";
+document.body.appendChild(heart);
+}
+
+for(let i=0;i<150;i++){
+let g=document.createElement("div");
+g.className="glitter";
+g.style.left=Math.random()*100+"vw";
+g.style.top=Math.random()*100+"vh";
+g.style.animationDuration=(Math.random()*3+2)+"s";
+document.body.appendChild(g);
+}
+}
+}
+</script>
+
+</body>
+</html>
